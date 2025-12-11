@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80'      # 它是新的 80 端口主人
+      - '81:81'      # 管理面板端口
+      - '443:443'    # HTTPS 端口
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
